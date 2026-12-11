@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="InvenLab - pratinjau tampilan sistem inventaris laboratorium.">
+    <meta name="theme-color" content="#14161a">
+    <title>InvenLab | Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="tag">[ bad-coder.com ]</div>
+            <div class="name">Inven<span>Lab</span></div>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="u-name">Mode Pratinjau</div>
+            <span class="u-role">DEMO WEBSITE</span>
+        </div>
+
+        <nav class="nav-menu" aria-label="Navigasi utama">
+            <div class="nav-section">Menu Utama</div>
+            <a href="#dashboard" class="active">📊 Dashboard</a>
+
+            <div class="nav-section">Inventaris</div>
+            <a href="#scan" data-demo-action>📷 Scan Barcode</a>
+            <a href="#barang">📦 Data Barang</a>
+            <a href="#kategori">🏷️ Kategori</a>
+            <a href="#lokasi">📍 Lokasi / Lab</a>
+
+            <div class="nav-section">Transaksi</div>
+            <a href="#peminjaman">🔄 Peminjaman &amp; Pengembalian</a>
+            <a href="#maintenance">🛠️ Jadwal Maintenance</a>
+
+            <div class="nav-section">Laporan</div>
+            <a href="#laporan">📄 Laporan &amp; Rekap</a>
+        </nav>
+
+        <div class="sidebar-footer">build v1.0 — <span>DEMO</span></div>
+    </aside>
+
+    <div class="main">
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <div class="breadcrumb">// ringkasan_sistem.overview()</div>
+            </div>
+            <div class="topbar-actions">
+                <button id="sidebarToggle" class="btn btn-outline btn-sm" type="button" aria-label="Buka menu">☰</button>
+                <button class="btn btn-primary btn-sm" type="button" data-demo-action>📷 Scan</button>
+                <button class="btn btn-outline btn-sm" type="button" data-demo-action>Demo</button>
+            </div>
+        </header>
+
+        <main class="content" id="dashboard">
+            <div class="demo-notice">
+                <strong>Maaf, ini versi demo.</strong>
+                Fitur dan sistem yang ditampilkan merupakan milik perusahaan. Versi ini hanya untuk memperlihatkan tampilan dan tidak terhubung ke database maupun sistem internal.
+            </div>
+
+            <section class="demo-intro">
+                <div class="panel-title">
+                    <h3>Selamat datang di InvenLab</h3>
+                    <span class="badge badge-info">PUBLIC PREVIEW</span>
+                </div>
+                <p class="text-dim">Pratinjau antarmuka sistem inventaris laboratorium dan bengkel. Data operasional serta fungsi internal tidak disertakan dalam halaman demo ini.</p>
+            </section>
+
+            <section class="stat-grid" aria-label="Ringkasan dashboard">
+                <div class="stat-card info">
+                    <div class="label">TOTAL_UNIT_BARANG</div>
+                    <div class="value">—</div>
+                    <div class="demo-muted">Data tidak ditampilkan</div>
+                </div>
+                <div class="stat-card ok">
+                    <div class="label">STOK_TERSEDIA</div>
+                    <div class="value">—</div>
+                    <div class="demo-muted">Data tidak ditampilkan</div>
+                </div>
+                <div class="stat-card warn">
+                    <div class="label">SEDANG_DIPINJAM</div>
+                    <div class="value">—</div>
+                    <div class="demo-muted">Data tidak ditampilkan</div>
+                </div>
+                <div class="stat-card danger">
+                    <div class="label">KONDISI_RUSAK</div>
+                    <div class="value">—</div>
+                    <div class="demo-muted">Data tidak ditampilkan</div>
+                </div>
+            </section>
+
+            <section class="form-row">
+                <div class="panel" style="flex:1; min-width:280px;" id="peminjaman">
+                    <div class="panel-title"><h3>🔄 Peminjaman Aktif Terdekat</h3></div>
+                    <div class="empty-state">
+                        <div class="icon">[ ]</div>
+                        Informasi peminjaman tidak tersedia pada versi demo.
+                    </div>
+                </div>
+                <div class="panel" style="flex:1; min-width:280px;" id="maintenance">
+                    <div class="panel-title"><h3>🛠️ Jadwal Maintenance Mendatang</h3></div>
+                    <div class="empty-state">
+                        <div class="icon">[ ]</div>
+                        Informasi maintenance tidak tersedia pada versi demo.
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-title"><h3>⚡ Akses Cepat</h3></div>
+                <div class="demo-actions">
+                    <button class="btn btn-primary" type="button" data-demo-action>+ Tambah Barang</button>
+                    <button class="btn btn-outline" type="button" data-demo-action>+ Catat Peminjaman</button>
+                    <button class="btn btn-outline" type="button" data-demo-action>+ Jadwalkan Maintenance</button>
+                    <button class="btn btn-outline" type="button" data-demo-action>📄 Buat Laporan</button>
+                </div>
+                <p class="demo-muted" style="margin-top:12px;">Tombol ditampilkan sebagai bagian dari pratinjau antarmuka. Aksi operasional tidak tersedia.</p>
+            </section>
+
+            <section class="panel" id="barang">
+                <div class="panel-title"><h3>📦 Data Barang</h3></div>
+                <div class="empty-state"><div class="icon">[ ]</div>Daftar inventaris perusahaan tidak ditampilkan.</div>
+            </section>
+
+            <section class="demo-grid" aria-label="Modul sistem">
+                <article class="demo-feature" id="scan">
+                    <div class="feature-icon">📷</div>
+                    <h3>Scan Barcode</h3>
+                    <p>Antarmuka pemindaian kode barang. Akses kamera dan pembacaan data dinonaktifkan pada demo.</p>
+                </article>
+                <article class="demo-feature" id="kategori">
+                    <div class="feature-icon">🏷️</div>
+                    <h3>Kategori</h3>
+                    <p>Pengelompokan inventaris berdasarkan kategori tidak terhubung ke data perusahaan.</p>
+                </article>
+                <article class="demo-feature" id="lokasi">
+                    <div class="feature-icon">📍</div>
+                    <h3>Lokasi / Lab</h3>
+                    <p>Pratinjau modul pengaturan lokasi penyimpanan barang.</p>
+                </article>
+                <article class="demo-feature" id="laporan">
+                    <div class="feature-icon">📄</div>
+                    <h3>Laporan &amp; Rekap</h3>
+                    <p>Modul laporan ditampilkan sebagai gambaran antarmuka tanpa informasi operasional.</p>
+                </article>
+                <article class="demo-feature">
+                    <div class="feature-icon">👤</div>
+                    <h3>Manajemen Pengguna</h3>
+                    <p>Pengelolaan akun dan hak akses merupakan bagian dari sistem internal perusahaan.</p>
+                </article>
+                <article class="demo-feature">
+                    <div class="feature-icon">🧾</div>
+                    <h3>Log Aktivitas</h3>
+                    <p>Riwayat aktivitas tidak disertakan untuk menjaga kerahasiaan informasi.</p>
+                </article>
+            </section>
+
+            <footer class="demo-footer">INVENLAB · DEMO VERSION · NO INTERNAL DATA CONNECTED</footer>
+        </main>
+    </div>
+</div>
+
+<div class="demo-toast" id="demoToast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
